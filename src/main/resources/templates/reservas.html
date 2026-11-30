@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - Grand Hotel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Grand Hotel</h2>
+        <nav>
+            <a th:href="@{/}">Início</a>
+            <a th:href="@{/painel/quartos}">Quartos</a>
+            <a th:href="@{/painel/hospedes}">Hóspedes</a>
+            <a th:href="@{/painel/reservas}" class="ativo">Reservas</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <h1>Gerenciamento de reservas</h1>
+            <p>Consulte e gerencie as reservas realizadas no hotel.</p>
+        </header>
+
+        <div th:if="${sucesso}"
+             class="mensagem-sucesso"
+             th:text="${sucesso}">
+        </div>
+
+        <div th:if="${erro}"
+             class="mensagem-erro"
+             th:text="${erro}">
+        </div>
+
+        <div class="toolbar">
+            <div>
+                <h2>Reservas cadastradas</h2>
+                <p class="texto-apoio">
+                    Acompanhe os períodos, hóspedes e situações das reservas.
+                </p>
+            </div>
+
+            <a class="btn" th:href="@{/painel/reservas/novo}">
+                + Nova reserva
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hóspede</th>
+                        <th>Quarto</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Valor total</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="reserva : ${reservas}">
+
+                        <td>
+                            <strong th:text="${reserva.nomeHospede}"></strong>
+                        </td>
+
+                        <td th:text="${reserva.numeroQuarto}"></td>
+
+                        <td th:text="${reserva.dataCheckIn}"></td>
+
+                        <td th:text="${reserva.dataCheckOut}"></td>
+
+                        <td th:text="${'R$ ' + #numbers.formatDecimal(reserva.valorTotal, 1, 2)}"></td>
+
+                        <td>
+                            <span class="status"
+                                  th:classappend="${reserva.status.name() == 'ATIVA'} ? ' status-disponivel' :
+                                                  (${reserva.status.name() == 'FINALIZADA'} ? ' status-reservado' : ' status-manutencao')"
+                                  th:text="${reserva.status.name() == 'ATIVA'} ? 'Ativa' :
+                                           (${reserva.status.name() == 'FINALIZADA'} ? 'Finalizada' : 'Cancelada')">
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="acoes-reserva">
+
+                                <form
+                                    th:if="${reserva.status.name() == 'ATIVA'}"
+                                    th:action="@{/painel/reservas/{id}/status(id=${reserva.id})}"
+                                    method="post">
+
+                                    <input type="hidden"
+                                           name="status"
+                                           value="CANCELADA">
+
+                                    <button type="submit"
+                                            class="btn-cancelar"
+                                            onclick="return confirm('Deseja realmente cancelar esta reserva?');">
+                                        Cancelar
+                                    </button>
+                                </form>
+
+                                <form
+                                    th:if="${reserva.status.name() == 'ATIVA'}"
+                                    th:action="@{/painel/reservas/{id}/status(id=${reserva.id})}"
+                                    method="post">
+
+                                    <input type="hidden"
+                                           name="status"
+                                           value="FINALIZADA">
+
+                                    <button type="submit"
+                                            class="btn-finalizar"
+                                            onclick="return confirm('Deseja finalizar esta reserva?');">
+                                        Finalizar
+                                    </button>
+                                </form>
+
+                                <form
+                                    th:action="@{/painel/reservas/{id}/excluir(id=${reserva.id})}"
+                                    method="post"
+                                    onsubmit="return confirm('Tem certeza de que deseja excluir esta reserva permanentemente?');">
+
+                                    <button type="submit" class="btn-excluir">
+                                        Excluir
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(reservas)}">
+                        <td colspan="7" class="tabela-vazia">
+                            Nenhuma reserva cadastrada.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

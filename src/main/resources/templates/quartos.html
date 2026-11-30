@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quartos - Grand Hotel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Grand Hotel</h2>
+
+        <nav>
+            <a th:href="@{/}">Início</a>
+            <a th:href="@{/painel/quartos}" class="ativo">Quartos</a>
+            <a th:href="@{/painel/hospedes}">Hóspedes</a>
+            <a th:href="@{/painel/reservas}">Reservas</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <h1>Gerenciamento de quartos</h1>
+            <p>Consulte, cadastre e gerencie as acomodações do hotel.</p>
+        </header>
+
+        <div th:if="${sucesso}" class="mensagem-sucesso"
+             th:text="${sucesso}"></div>
+
+        <div th:if="${erro}" class="mensagem-erro"
+             th:text="${erro}"></div>
+
+        <div class="toolbar">
+            <div>
+                <h2>Quartos cadastrados</h2>
+                <p class="texto-apoio">Consulte as informações e a disponibilidade.</p>
+            </div>
+
+            <a class="btn" th:href="@{/painel/quartos/novo}">
+                + Novo quarto
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Descrição</th>
+                        <th>Tipo</th>
+                        <th>Capacidade</th>
+                        <th>Diária</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="quarto : ${quartos}">
+                        <td>
+                            <strong th:text="${quarto.numero}"></strong>
+                        </td>
+
+                        <td th:text="${quarto.descricao}"></td>
+                        <td th:text="${quarto.tipo}"></td>
+                        <td th:text="${quarto.capacidade + ' pessoa(s)'}"></td>
+
+                        <td th:text="${'R$ ' + #numbers.formatDecimal(quarto.precoDiaria, 1, 2)}"></td>
+
+                        <td>
+                            <span class="status-quarto"
+                                  th:classappend="${quarto.status.name() == 'DISPONIVEL'} ? ' status-disponivel' :
+                                                  (${quarto.status.name() == 'RESERVADO'} ? ' status-reservado' : ' status-manutencao')"
+                                  th:text="${quarto.status.name() == 'DISPONIVEL'} ? 'Disponível' :
+                                            (${quarto.status.name() == 'RESERVADO'} ? 'Reservado' : 'Manutenção')">
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="acoes-quarto">
+
+                                <a th:href="@{/painel/quartos/editar/{id}(id=${quarto.id})}"
+                                   class="btn-editar">
+                                    Editar
+                                </a>
+
+                                <form th:if="${quarto.status.name() == 'DISPONIVEL'}"
+                                      th:action="@{/painel/quartos/{id}/manutencao(id=${quarto.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('Deseja colocar este quarto em manutenção?');">
+
+                                    <input type="hidden"
+                                           name="emManutencao"
+                                           value="true">
+
+                                    <button type="submit" class="btn-manutencao">
+                                        Manutenção
+                                    </button>
+                                </form>
+
+                                <form th:if="${quarto.status.name() == 'MANUTENCAO'}"
+                                      th:action="@{/painel/quartos/{id}/manutencao(id=${quarto.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('Deseja liberar este quarto para uso?');">
+
+                                    <input type="hidden"
+                                           name="emManutencao"
+                                           value="false">
+
+                                    <button type="submit" class="btn-liberar">
+                                        Liberar
+                                    </button>
+                                </form>
+
+                                <form th:action="@{/painel/quartos/excluir/{id}(id=${quarto.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('Deseja realmente excluir este quarto?');">
+
+                                    <button type="submit" class="btn-excluir">
+                                        Excluir
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(quartos)}">
+                        <td colspan="7" class="tabela-vazia">
+                            Nenhum quarto cadastrado.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

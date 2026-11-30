@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - Grand Hotel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Grand Hotel</h2>
+
+        <nav>
+            <a th:href="@{/}" class="ativo">Início</a>
+            <a th:href="@{/painel/quartos}">Quartos</a>
+            <a th:href="@{/painel/hospedes}">Hóspedes</a>
+            <a th:href="@{/painel/reservas}">Reservas</a>
+        </nav>
+    </aside>
+
+    <main class="content dashboard">
+
+        <header class="dashboard-header">
+            <div>
+                <span class="dashboard-subtitle">GRAND HOTEL MANAGEMENT</span>
+                <h1>Bem-vindo ao Grand Hotel</h1>
+                <p>Gerencie seu hotel com praticidade e organização.</p>
+            </div>
+
+            <div class="dashboard-date">
+                <span>Painel administrativo</span>
+                <strong>Visão geral</strong>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <span>ADMINISTRAÇÃO DO HOTEL</span>
+                <h2>Uma experiência de gestão mais simples.</h2>
+                <p>
+                    Acesse as principais áreas do hotel e mantenha
+                    suas operações organizadas.
+                </p>
+            </div>
+            <div class="banner-decoration">GH</div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <span>GERENCIAMENTO</span>
+                    <h2>Áreas do sistema</h2>
+                </div>
+            </div>
+
+            <div class="cards dashboard-cards">
+
+                <div class="card dashboard-card">
+                    <div class="card-icon">⌂</div>
+                    <span class="card-category">HOSPEDAGEM</span>
+                    <h3>Quartos</h3>
+                    <p>
+                        Cadastre quartos, consulte disponibilidade
+                        e gerencie as acomodações.
+                    </p>
+                    <a th:href="@{/painel/quartos}">
+                        Gerenciar quartos →
+                    </a>
+                </div>
+
+                <div class="card dashboard-card">
+                    <div class="card-icon">♙</div>
+                    <span class="card-category">CLIENTES</span>
+                    <h3>Hóspedes</h3>
+                    <p>
+                        Consulte os hóspedes cadastrados e
+                        mantenha seus dados atualizados.
+                    </p>
+                    <a th:href="@{/painel/hospedes}">
+                        Gerenciar hóspedes →
+                    </a>
+                </div>
+
+                <div class="card dashboard-card">
+                    <div class="card-icon">▤</div>
+                    <span class="card-category">RESERVAS</span>
+                    <h3>Reservas</h3>
+                    <p>
+                        Registre hospedagens, acompanhe reservas
+                        e controle seus status.
+                    </p>
+                    <a th:href="@{/painel/reservas}">
+                        Gerenciar reservas →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="quick-access">
+            <div>
+                <span>ACESSO RÁPIDO</span>
+                <h2>O que deseja fazer?</h2>
+            </div>
+
+            <div class="quick-buttons">
+                <a th:href="@{/painel/quartos/novo}" class="quick-button">
+                    + Cadastrar quarto
+                </a>
+
+                <a th:href="@{/painel/hospedes/novo}" class="quick-button">
+                    + Cadastrar hóspede
+                </a>
+
+                <a th:href="@{/painel/reservas/novo}" class="quick-button destaque">
+                    + Nova reserva
+                </a>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            Grand Hotel · Sistema de Gestão de Reservas
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

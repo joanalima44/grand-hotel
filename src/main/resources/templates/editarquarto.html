@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Quarto - Grand Hotel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Grand Hotel</h2>
+        <nav>
+            <a th:href="@{/}">Início</a>
+            <a th:href="@{/painel/quartos}" class="ativo">Quartos</a>
+            <a th:href="@{/painel/hospedes}">Hóspedes</a>
+            <a th:href="@{/painel/reservas}">Reservas</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <h1>Editar quarto</h1>
+            <p>Atualize as informações do quarto cadastrado no hotel.</p>
+        </header>
+
+        <div class="toolbar">
+            <div>
+                <h2>Dados do quarto</h2>
+                <p class="texto-apoio">Altere os campos necessários e salve as modificações.</p>
+            </div>
+        </div>
+
+        <form th:action="@{/painel/quartos/editar/{id}(id=${quartoId})}"
+              th:object="${quarto}"
+              method="post"
+              class="form-container">
+
+            <label for="numero">Número do quarto</label>
+            <input type="number"
+                   id="numero"
+                   th:field="*{numero}"
+                   min="1"
+                   placeholder="Ex.: 101"
+                   required>
+
+            <label for="descricao">Descrição</label>
+            <input type="text"
+                   id="descricao"
+                   th:field="*{descricao}"
+                   placeholder="Descreva as características do quarto"
+                   required>
+
+            <label for="tipo">Tipo do quarto</label>
+            <select id="tipo" th:field="*{tipo}" required>
+                <option value="STANDARD">Standard</option>
+                <option value="LUXO">Luxo</option>
+                <option value="SUITE">Suíte</option>
+            </select>
+
+            <label for="capacidade">Capacidade de hóspedes</label>
+            <input type="number"
+                   id="capacidade"
+                   th:field="*{capacidade}"
+                   min="1"
+                   placeholder="Ex.: 2"
+                   required>
+
+            <label for="precoDiaria">Preço da diária (R$)</label>
+            <input type="number"
+                   id="precoDiaria"
+                   th:field="*{precoDiaria}"
+                   min="0.01"
+                   step="0.01"
+                   placeholder="Ex.: 250.00"
+                   required>
+
+            <div class="form-actions">
+                <a th:href="@{/painel/quartos}" class="btn-cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn">
+                    Salvar alterações
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+</div>
+
+</body>
+</html>

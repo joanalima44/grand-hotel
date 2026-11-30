@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóspedes - Grand Hotel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Grand Hotel</h2>
+        <nav>
+            <a th:href="@{/}">Início</a>
+            <a th:href="@{/painel/quartos}">Quartos</a>
+            <a th:href="@{/painel/hospedes}" class="ativo">Hóspedes</a>
+            <a th:href="@{/painel/reservas}">Reservas</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <h1>Gerenciamento de hóspedes</h1>
+            <p>Consulte e gerencie os hóspedes cadastrados no hotel.</p>
+        </header>
+
+        <div th:if="${sucesso}" class="mensagem-sucesso"
+             th:text="${sucesso}"></div>
+
+        <div th:if="${erro}" class="mensagem-erro"
+             th:text="${erro}"></div>
+
+        <div class="toolbar">
+            <div>
+                <h2>Hóspedes cadastrados</h2>
+                <p class="texto-apoio">
+                    Consulte os dados e gerencie os cadastros.
+                </p>
+            </div>
+
+            <a class="btn" th:href="@{/painel/hospedes/novo}">
+                + Novo hóspede
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>CPF</th>
+                        <th>Telefone</th>
+                        <th>Data de cadastro</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="hospede : ${hospedes}">
+                        <td>
+                            <strong th:text="${hospede.nome}"></strong>
+                        </td>
+                        <td th:text="${hospede.email}"></td>
+                        <td th:text="${hospede.cpf}"></td>
+                        <td th:text="${hospede.telefone}"></td>
+                        <td th:text="${hospede.dataCadastro}"></td>
+                        <td>
+                            <div class="acoes-quarto">
+
+                                <a th:href="@{/painel/hospedes/editar/{id}(id=${hospede.id})}"
+                                   class="btn-editar">
+                                    Editar
+                                </a>
+
+                                <form
+                                    th:action="@{/painel/hospedes/excluir/{id}(id=${hospede.id})}"
+                                    method="post"
+                                    onsubmit="return confirm('Deseja realmente excluir este hóspede?');">
+
+                                    <button type="submit" class="btn-excluir">
+                                        Excluir
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(hospedes)}">
+                        <td colspan="6" class="tabela-vazia">
+                            Nenhum hóspede cadastrado.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+   </body>
+</html>

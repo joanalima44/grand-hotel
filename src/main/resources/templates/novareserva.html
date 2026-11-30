@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Reserva - Grand Hotel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Grand Hotel</h2>
+        <nav>
+            <a th:href="@{/}">Início</a>
+            <a th:href="@{/painel/quartos}">Quartos</a>
+            <a th:href="@{/painel/hospedes}">Hóspedes</a>
+            <a th:href="@{/painel/reservas}" class="ativo">Reservas</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <h1>Nova reserva</h1>
+            <p>Preencha as informações abaixo para realizar uma reserva.</p>
+        </header>
+
+        <div class="toolbar">
+            <div>
+                <h2>Dados da reserva</h2>
+                <p class="texto-apoio">Selecione o período, o quarto e o hóspede.</p>
+            </div>
+        </div>
+
+        <form th:action="@{/painel/reservas/novo}"
+              th:object="${reserva}"
+              method="post"
+              class="form-container"
+              id="formReserva">
+
+            <label for="dataCheckIn">Data de check-in</label>
+            <input type="date"
+                   th:field="*{dataCheckIn}"
+                   id="dataCheckIn"
+                   required>
+
+            <label for="dataCheckOut">Data de check-out</label>
+            <input type="date"
+                   th:field="*{dataCheckOut}"
+                   id="dataCheckOut"
+                   required>
+
+            <small id="avisoDatas" style="color: red; display: none;">
+                A data de check-out deve ser posterior à data de check-in.
+            </small>
+
+            <label for="quartoId">Quarto</label>
+            <select th:field="*{quartoId}" id="quartoId" required>
+                <option value="">Selecione um quarto</option>
+
+                <option th:each="quarto : ${quartos}"
+                        th:value="${quarto.id}"
+                        th:text="${'Quarto ' + quarto.numero + ' - ' + quarto.tipo}">
+                </option>
+            </select>
+
+            <label for="hospedeId">Hóspede</label>
+            <select th:field="*{hospedeId}" id="hospedeId" required>
+                <option value="">Selecione um hóspede</option>
+
+                <option th:each="hospede : ${hospedes}"
+                        th:value="${hospede.id}"
+                        th:text="${hospede.nome}">
+                </option>
+            </select>
+
+            <div class="form-actions">
+                <a th:href="@{/painel/reservas}" class="btn-cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn">
+                    Salvar reserva
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+</div>
+
+<script>
+    const checkIn = document.getElementById("dataCheckIn");
+    const checkOut = document.getElementById("dataCheckOut");
+    const avisoDatas = document.getElementById("avisoDatas");
+    const formReserva = document.getElementById("formReserva");
+
+    function validarDatas() {
+        if (!checkIn.value || !checkOut.value) {
+            avisoDatas.style.display = "none";
+            return true;
+        }
+
+        const datasValidas = checkOut.value > checkIn.value;
+
+        avisoDatas.style.display = datasValidas ? "none" : "block";
+        return datasValidas;
+    }
+
+    checkIn.addEventListener("change", function() {
+        checkOut.min = checkIn.value;
+        validarDatas();
+    });
+
+    checkOut.addEventListener("change", validarDatas);
+
+    formReserva.addEventListener("submit", function(event) {
+        if (!validarDatas()) {
+            event.preventDefault();
+            checkOut.focus();
+        }
+    });
+</script>
+
+</body>
+</html>
